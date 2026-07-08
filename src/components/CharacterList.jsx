@@ -1,8 +1,10 @@
 import useFetch from '../hooks/useFetch';
 
-function CharacterList() {
+function CharacterList({ searchTerm }) {
   const { data, loading, error } = useFetch('https://rickandmortyapi.com/api/character');
-  const characters = data?.results || [];
+  const characters = (data?.results || []).filter((character) =>
+    character.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   if (loading) {
     return (

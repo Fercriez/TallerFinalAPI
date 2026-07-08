@@ -105,3 +105,16 @@ body {
   background-color: #fee2e2;
   color: #b91c1c;
 }
+
+.search-box {
+  margin: 1.5rem auto 0;
+  max-width: 420px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 1rem;
+}

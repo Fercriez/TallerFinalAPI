@@ -24,6 +24,11 @@ Proyecto inicial desarrollado con React y Vite para el taller final de API.
    npm run dev
    ```
 
+## ✨ Funcionalidades Principales
+
+- **Listado de Personajes**: Muestra una lista de personajes obtenida desde la API de Rick and Morty.
+- **Búsqueda en tiempo real**: Permite filtrar los personajes por nombre utilizando la barra de búsqueda. El filtrado se realiza instantáneamente a medida que el usuario escribe.
+
 ## 🧱 Estructura recomendada
 
 - src/components: componentes reutilizables
@@ -44,6 +49,6 @@ El proyecto implementa un hook personalizado llamado useFetch para centralizar l
 - error: captura los fallos de la petición para mostrarlos en la interfaz.
 
 Además, el componente CharacterList usa estos estados para mostrar mensajes visuales de carga o error, mejorando la experiencia del usuario cuando la API tarda en responder o falla.
-## �👥 Integrantes
+## �� Integrantes
 
 - Fernando Olivares Pineda
