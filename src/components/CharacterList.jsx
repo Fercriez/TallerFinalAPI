@@ -1,37 +1,19 @@
-import { useEffect, useState } from 'react';
+import useFetch from '../hooks/useFetch';
 
 function CharacterList() {
-  const [characters, setCharacters] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        const response = await fetch('https://rickandmortyapi.com/api/character');
-
-        if (!response.ok) {
-          throw new Error('No se pudieron cargar los personajes');
-        }
-
-        const data = await response.json();
-        setCharacters(data.results || []);
-      } catch (err) {
-        setError(err.message || 'Ocurrió un error inesperado');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCharacters();
-  }, []);
+  const { data, loading, error } = useFetch('https://rickandmortyapi.com/api/character');
+  const characters = data?.results || [];
 
   if (loading) {
-    return <p>Cargando personajes...</p>;
+    return (
+      <div className="status-box loading" role="status">
+        Cargando personajes...
+      </div>
+    );
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <div className="status-box error">{error}</div>;
   }
 
   return (

@@ -88,3 +88,20 @@ body {
   margin: 0.75rem 0 0;
   font-size: 1rem;
 }
+
+.status-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status-box.loading {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-box.error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
