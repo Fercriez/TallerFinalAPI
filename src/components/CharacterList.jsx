@@ -1,36 +1,46 @@
-import useFetch from '../hooks/useFetch';
+import React from 'react';
 
-function CharacterList({ searchTerm }) {
-  const { data, loading, error } = useFetch('https://rickandmortyapi.com/api/character');
-  const characters = (data?.results || []).filter((character) =>
-    character.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
+const CharacterList = ({ characters, loading, error, searchTerm, favorites, onToggleFavorite, blockedCharacters, onBlockCharacter }) => {
   if (loading) {
-    return (
-      <div className="status-box loading" role="status">
-        Cargando personajes...
-      </div>
-    );
+    return <p>Cargando personajes...</p>;
   }
 
   if (error) {
-    return <div className="status-box error">{error}</div>;
+    return <p>Error al cargar los personajes: {error}</p>;
   }
 
-  return (
-    <section className="characters-section">
-      <h2>Personajes de Rick and Morty</h2>
-      <div className="character-grid">
-        {characters.map((character) => (
-          <article className="character-card" key={character.id}>
-            <img src={character.image} alt={character.name} />
-            <h3>{character.name}</h3>
-          </article>
-        ))}
-      </div>
-    </section>
+  if (!characters || !characters.results) {
+    return <p>No se encontraron personajes.</p>;
+  }
+
+  // Primero, filtra los personajes que no están bloqueados
+  const availableCharacters = characters.results.filter(
+    character => !blockedCharacters.some(blocked => blocked.id === character.id)
   );
-}
+
+  // Luego, aplica el filtro de búsqueda sobre los personajes disponibles
+  const filteredCharacters = availableCharacters.filter(character =>
+    character.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const isFavorite = (characterId) => favorites.some(fav => fav.id === characterId);
+
+  return (
+    <div className="character-grid">
+      {filteredCharacters.map(character => (
+        <div key={character.id} className="character-card">
+          <img src={character.image} alt={character.name} />
+          <h3>{character.name}</h3>
+          <button onClick={() => onToggleFavorite(character)}>
+            {isFavorite(character.id) ? 'Quitar de Favoritos' : 'Añadir a Favoritos'}
+          </button>
+          <button onClick={() => onBlockCharacter(character)} style={{ marginLeft: '8px' }}>
+            Bloquear
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export default CharacterList;

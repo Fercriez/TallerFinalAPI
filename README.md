@@ -1,6 +1,6 @@
 # Taller Final API
 
-Proyecto inicial desarrollado con React y Vite para el taller final de API.
+Proyecto final desarrollado con React y Vite para el taller de API. Esta aplicación es completamente responsiva y se adapta a dispositivos móviles, tablets y de escritorio.
 
 ## 🚀 Instalación
 
@@ -28,6 +28,9 @@ Proyecto inicial desarrollado con React y Vite para el taller final de API.
 
 - **Listado de Personajes**: Muestra una lista de personajes obtenida desde la API de Rick and Morty.
 - **Búsqueda en tiempo real**: Permite filtrar los personajes por nombre utilizando la barra de búsqueda. El filtrado se realiza instantáneamente a medida que el usuario escribe.
+- **Gestión de Favoritos**: Permite marcar personajes como favoritos, los cuales se muestran en un panel lateral para un acceso rápido.
+- **Bloqueo y Desbloqueo de Personajes**: Oculta personajes de la lista de resultados. Los personajes bloqueados se pueden gestionar y desbloquear desde su propio panel. **Regla de negocio importante**: si un personaje que está en la lista de favoritos es bloqueado, se eliminará automáticamente de dicha lista. Las listas de favoritos y bloqueados persisten al recargar la página.
+- **Estadísticas Clave**: Muestra un resumen con la cantidad total de personajes, el número de favoritos y la cantidad de personajes bloqueados.
 
 ## 🧱 Estructura recomendada
 
@@ -40,15 +43,18 @@ Proyecto inicial desarrollado con React y Vite para el taller final de API.
 ## �️ Tecnologías y Origen de Datos
 
 Esta aplicación está construida con React y Vite, y consume datos públicos de la API de Rick and Morty para mostrar una lista de personajes con su imagen y nombre.
-## 🔧 Hook personalizado useFetch
+## 🔧 Hooks Personalizados
 
-El proyecto implementa un hook personalizado llamado useFetch para centralizar la lógica de peticiones HTTP. Este hook gestiona tres estados principales:
+### `useFetch`
 
-- loading: indica cuando la solicitud está en proceso.
-- data: guarda la respuesta obtenida de la API.
-- error: captura los fallos de la petición para mostrarlos en la interfaz.
+Para centralizar la lógica de peticiones HTTP, el proyecto implementa `useFetch`. Este hook gestiona los estados de carga (`loading`), datos (`data`) y errores (`error`), mejorando la experiencia del usuario al mostrar mensajes adecuados mientras se obtienen los datos de la API.
 
-Además, el componente CharacterList usa estos estados para mostrar mensajes visuales de carga o error, mejorando la experiencia del usuario cuando la API tarda en responder o falla.
-## �� Integrantes
+### `useLocalStorage`
+
+Para garantizar que las selecciones de favoritos y bloqueados no se pierdan al recargar la página, se ha creado el hook `useLocalStorage`.
+
+Este hook abstrae la interacción con la API de `localStorage` del navegador. Funciona de manera similar a `useState`, pero sincroniza automáticamente el estado con `localStorage`, leyendo el valor inicial guardado y actualizándolo cada vez que el estado cambia. Esto proporciona persistencia de datos de forma sencilla y reutilizable.
+
+## 👨‍💻 Integrantes
 
 - Fernando Olivares Pineda
